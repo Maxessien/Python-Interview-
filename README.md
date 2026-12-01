@@ -7,11 +7,10 @@ You have been provided with a web page showing the colors of dresses worn by Bin
 
 The goal of this project is to parse the provided HTML page (`python_class_question.html`) and write a Python program that answers the analytical and programming tasks below.
 
-## Requirements & Guidelines
-* **Python Version:** Python 2 or Python 3
-* **IDE:** Any IDE of your choice
-* **Tools:** Regular expressions (`re`) and standard/database libraries may be used
-* **Bonus Tasks:** Bonus questions are not strictly required, but are strongly recommended
+## Requirements
+* **Python:** 3.9 or later
+* The default analysis and bonus tasks use only the Python standard library.
+* PostgreSQL storage is optional and requires `psycopg2-binary`.
 
 ## Key Features & Tasks
 
@@ -29,14 +28,43 @@ The goal of this project is to parse the provided HTML page (`python_class_quest
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com<your-username>/Python-Interview.git
-   cd Python-Interview
+   git clone https://github.com/Maxessien/Python-Interview-.git
+   cd Python-Interview-
    ```
-2. Install any required dependencies (e.g., `psycopg2` or `beautifulsoup4` if used):
-   ```bash
-   pip install psycopg2-binary
-   ```
-3. Run the Python script:
+2. Run the analysis:
    ```bash
    python main.py
    ```
+
+   The program reads `python_class_question.html` by default. To use another file:
+   ```bash
+   python main.py --html path/to/colors.html
+   ```
+
+   The interactive recursive-search exercise can be run with:
+   ```bash
+   python main.py --interactive-search
+   ```
+
+3. To save daily color frequencies to PostgreSQL, install the optional driver:
+   ```bash
+   python -m pip install psycopg2-binary
+   ```
+   Then set either `DATABASE_URL`, or all of `PGHOST`, `PGDATABASE`, `PGUSER`,
+   and `PGPASSWORD` (with optional `PGPORT`) before running `python main.py`.
+   The program creates the `color_frequencies` table and replaces its contents
+   with the current source data. PostgreSQL configuration errors are reported;
+   without connection settings, no database connection is attempted.
+
+4. Run the tests:
+   ```bash
+   python -m unittest discover -s tests
+   ```
+
+## Statistical interpretation
+
+Colors are categories, so mean, median, and variance are calculated over the
+weekly occurrence counts for each distinct color. The report shows the numeric
+mean/median and any color whose count matches that value exactly; it does not
+assign arbitrary numbers to color names. The red probability is the number of
+red shirts divided by all recorded shirts. Variance is population variance.

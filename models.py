@@ -1,22 +1,16 @@
-from typing import TypedDict
+from typing import Dict, TypedDict
 
-class DayColours(TypedDict):
-    GREEN: int
-    YELLOW: int
-    BROWN: int
-    BLUE: int
-    PINK: int
-    ORANGE: int
-    CREAM: int
-    RED: int
-    WHITE: int
-    ARSH: int
-    BLEW: int
-    BLACK: int
 
-class Data(TypedDict):
-    MONDAY: DayColours
-    TUESDAY: DayColours
-    WEDNESDAY: DayColours
-    THURSDAY: DayColours
-    FRIDAY: DayColours
+Data = Dict[str, Dict[str, int]]
+
+
+class Analysis(TypedDict):
+    frequencies: Dict[str, int]
+    total_items: int
+    mean_frequency: float
+    mean_colors: list[str]
+    mode_colors: list[str]
+    median_frequency: float
+    median_colors: list[str]
+    variance: float
+    red_probability: float
